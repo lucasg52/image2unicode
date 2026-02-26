@@ -1,0 +1,8 @@
+venv/*
+*.png
+*.bmp
+*.jpg
+*.npy
+*.npx
+*.bin
+.mypy_cache
