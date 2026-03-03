@@ -10,12 +10,14 @@ res = (8, 16.958333333)
 def crop(img: np.ndarray):
     return img[corner[1]:,corner[0]:]
 
+# unused
 def findbordercol(textfn : str):
     with open(textfn) as fp:
         line = fp.readline()
         return len(line) -1
 
 
+# unused
 def findborderrow(textfn : str, mark : str = "██") -> int:
     with open(textfn) as fp:
         for i, line in enumerate(fp.readlines()):
@@ -27,6 +29,7 @@ def loadimg(imgfn : str, agg = np.average):
     image1 : np.ndarray = np.apply_over_axes(agg, imageio.imread(imgfn), (2,))[:,:,0].astype("int32")
     return image1
 
+# unused
 def getimgedges(image1):
     diffx = np.diff(image1, axis=1)
     diffy = np.diff(image1, axis=0)
