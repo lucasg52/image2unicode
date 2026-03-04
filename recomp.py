@@ -3,7 +3,7 @@ import numpy as np
 import mkdset
 import pagefilt
 from shader import ShadedMetric
-ds = mkdset.DataSet("myds.npy")
+ds = mkdset.DataSet("ds")
 ds.loaddset()
 d = ds.d
 X,Y = np.meshgrid(*map(np.arange, (ds.Nx,ds.Ny)))
@@ -36,7 +36,7 @@ def renderimg():
     cm = cmap(colordict)
      
     with open("img1.out", 'w') as fp:
-         myimg = pagefilt.loadimg("pngs/black.png")
+         myimg = pagefilt.loadimg("pngs/me_grey.png", agg=np.min)
          for row in range(48):
              line = ""
              for col in range(99):
