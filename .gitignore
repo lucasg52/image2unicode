@@ -3,6 +3,9 @@ venv/*
 *.bmp
 *.jpg
 *.npy
-*.npx
+*.npz
 *.bin
+*.txt
+*.out
 .mypy_cache
+__pycache__/

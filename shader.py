@@ -47,13 +47,14 @@ def shadesim_bounded_fast(x, k):
         )
 
 def argnearest(k : np.ndarray, dset : np.ndarray, metric = shadesim_bounded_fast):
-    return np.argmin(np.apply_over_axes(metric, dset, (0,)))
+    return np.nanargmin(np.apply_over_axes(metric, dset, (0,)))
 
 class ShadedMetric:
     def __init__(self, ds, res, colors = 26):
         self.ds = ds
         self.beta = np.zeros(ds.shape[1:])
         self.mag = res[0]*res[1]*255
+        self.getmatx()
         self.beta[0,0] = self.mag
         self.betanorm = np.zeros(ds.shape[1:])
         self.betanorm[0,0] = 1
@@ -77,7 +78,7 @@ class ShadedMetric:
     def argnearest(self, k : np.ndarray, dset : np.ndarray, metric):
         def metric1(x):
             return metric(np.reshape(x, dset.shape[1:]), k)
-        return np.apply_along_axis(metric1, axis=1, arr=dset.reshape((dset.shape[0], -1)))
+        return np.nanargmin(np.apply_along_axis(metric1, axis=1, arr=dset.reshape((dset.shape[0], -1))))
 
     def getbestshade(self, x, k):
         b = k[0,0]
@@ -90,16 +91,22 @@ class ShadedMetric:
         # return (b,c)
         # back, fore
         b -= c*x[0,0]
-        return (b * (1/self.mag))*np.array([1,1]) + c*np.array([0,1])
+        # return (b * (1/self.mag))*np.array([1,1]) + c*np.array([0,1])
+        return self.to_cspace_matx @ np.array([b,c])
+
+    def getmatx(self):
+        self.to_cspace_matx = np.array(
+                (np.array([1,1])*(1/self.mag), [0,1])
+                ).T
+        self.from_cs_matx = np.linalg.inv(self.to_cspace_matx)
 
     def getbestshade_bound(self, x, k):
-        return np.minimum(self.getbestshade(x, k), np.ones(2))
+        return np.maximum(np.minimum(self.getbestshade(x, k), np.ones(2)),np.zeros(2))
 
     def shadesim_bounded(self, x, k):
-        b, c = self.getbestshade_bound(x, k)
-        c -= b
-        b += c*x[0,0]
-        diff = b*self.beta + c*x - k
+        b, c = self.from_cs_matx @ self.getbestshade_bound(x, k)
+        diff = b*self.betanorm + c*x - k
+        diff *= 1/self.mag
         return np.sum(diff**2)
 
 
