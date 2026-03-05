@@ -38,13 +38,9 @@ pairs1 = "!~¡ÿĀſƀɏɐʯͰϿЀӿԀԯԱևאתװ״؀۹܀ݏݐݿ߀ߺऄॿਅੴ
 pairs2 = "!~ ¡ÿ Āſ ƀɏ ɐʯ ͰϿ Ѐӿ Ԁԯ Ա֏ ऄॿ ਅੴ  ઁૹ"
 pairs3= "ಅೲ അൿ අ෴ ก๛ ກໟ ༀ࿘ က႟ Ⴀჼ ᄀᇿ ሀ፼ ᎀ᎙ ᎠᏴ ᐀ᙿ ᚁ᚜ ᚠᛰ ᜠ᜶ ក៹ ᢰᣵ ᥐᥴ ᧠᧿ ᨀ᨟ ᲀᲈ ᴀᴫ ᵫᵿ ᶀᶚ ‐⁞ ⁰ₜ ₠₿ ℀⅏ ⅐↉ ←⇿ ∀⋿ ⌀⏺ ␀␦ ⑀⑊ ①⓿ ─╿ ▀▟ ■◿ ☀⛽ ✁➿ ⟀⟯ ⟰⟿ ⠁⣿ ⤀⥿ ⬀⬿ ⸀⹒ 、〿"
 pairs4= "ꓐ꓿ ꔀꘫ Ꙁꚛ ꜠ꟾ ꩠꩿ ꬁꬮ ꬰꭨ ｡￮ ﬀﬗ ﹐﹫ ꧠꧾ"
+pairs5= "⠁⣿ ⴰⵧ"
 
-for p in pairs2.split(" "):
-    if len(p) == 2:
-        printrange_pair(p, filt = PrintFilter(), spaced=False)
-for p in pairs3.split(" "):
-    if len(p) == 2:
-        printrange_pair(p, filt = PrintFilter(), spaced=False)
-for p in pairs4.split(" "):
-    if len(p) == 2:
-        printrange_pair(p, filt = PrintFilter(), spaced=False)
+def printranges(pairs):
+    for p in pairs.split(" "):
+        if len(p) == 2:
+            printrange_pair(p, filt = PrintFilter(), spaced=False)
